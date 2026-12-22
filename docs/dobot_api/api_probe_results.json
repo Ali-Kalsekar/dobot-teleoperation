@@ -1,0 +1,489 @@
+{
+ "ip": "192.168.5.1",
+ "rows": [
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "RobotMode()",
+   "what": "current robot mode (4 disabled, 5 enabled, 7 running, 9 error)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "4",
+   "raw": "0,{4},RobotMode();",
+   "ms": 1.1,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "GetErrorID()",
+   "what": "active alarm ids per joint/controller",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "[ [], [], [], [], [], [], [] ] ",
+   "raw": "0,{[ [], [], [], [], [], [], [] ] },GetErrorID();",
+   "ms": 2.1,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "GetAngle()",
+   "what": "current joint angles (deg)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "-0.262944,0.379640,90.254684,0.535672,-90.001328,0.001373",
+   "raw": "0,{-0.262944,0.379640,90.254684,0.535672,-90.001328,0.001373},GetAngle();",
+   "ms": 2.1,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "GetPose()",
+   "what": "current tool pose (mm, deg)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "-473.583740,-138.137909,463.222107,178.905228,0.010716,89.667458",
+   "raw": "0,{-473.583740,-138.137909,463.222107,178.905228,0.010716,89.667458},GetPose();",
+   "ms": 4.2,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "PositiveSolution(-0.263,0.380,90.255,0.536,-90.001,0.001,0,0)",
+   "what": "forward kinematics of the present joints (pure computation)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "-473.584669,-138.138115,463.215888,178.904221,0.011055,89.667774",
+   "raw": "0,{-473.584669,-138.138115,463.215888,178.904221,0.011055,89.667774},PositiveSolution(-0.263,0.380,90.255,0.536,-90.001,0.001,0,0);",
+   "ms": 240.1,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "InverseSolution(-473.584,-138.138,463.222,178.905,0.011,89.667,0,0)",
+   "what": "inverse kinematics of the present pose (pure computation)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "-0.263007,0.379688,90.254625,0.535914,-90.001005,0.001760",
+   "raw": "0,{-0.263007,0.379688,90.254625,0.535914,-90.001005,0.001760},InverseSolution(-473.584,-138.138,463.222,178.905,0.011,89.667,0,0);",
+   "ms": 240.2,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "DI(1)",
+   "what": "controller digital input 1",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0",
+   "raw": "0,{0},DI(1);",
+   "ms": 7.3,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "DIGroup(1,2,3,4)",
+   "what": "digital inputs 1-4",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0,0,0,0",
+   "raw": "0,{0,0,0,0},DIGroup(1,2,3,4);",
+   "ms": 3.9,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "ToolDI(1)",
+   "what": "tool digital input 1",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0",
+   "raw": "0,{0},ToolDI(1);",
+   "ms": 3.9,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "ToolDI(2)",
+   "what": "tool digital input 2",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0",
+   "raw": "0,{0},ToolDI(2);",
+   "ms": 4.0,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "AI(1)",
+   "what": "controller analog input 1",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0.000000",
+   "raw": "0,{0.000000},AI(1);",
+   "ms": 3.9,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "ToolAI(1)",
+   "what": "tool analog input 1",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0.000000",
+   "raw": "0,{0.000000},ToolAI(1);",
+   "ms": 3.9,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "GetTerminal485()",
+   "what": "tool RS485 settings (baud, data bits, parity, stop)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0.000000,N,1",
+   "raw": "0,{0.000000,N,1},GetTerminal485();",
+   "ms": 2.0,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "GetSixForceData()",
+   "what": "six-axis force sensor (needs a sensor)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0,0,0",
+   "raw": "0,{0.000000,0.000000,0.000000,0.000000,0.000000,0.000000,0,0,0},GetSixForceData();",
+   "ms": 2.1,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 29999,
+   "cmd": "GetInRegs(0,0,1,U16)",
+   "what": "Modbus input register (needs a Modbus master - expected to fail)",
+   "verdict": "ERROR -1: command failed to execute",
+   "code": -1,
+   "returns": "",
+   "raw": "-1,{},GetInRegs(0,0,1,U16);",
+   "ms": 3.1,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 30003,
+   "cmd": "Sync()",
+   "what": "wait until queued motion is finished (nothing queued)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "0,{},Sync();",
+   "ms": 15.7,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 30004,
+   "cmd": "(read stream 30004)",
+   "what": "real-time feedback (8 ms)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "packet size 1440 bytes, magic ok, ~774 packets/s",
+   "raw": "",
+   "ms": 0,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 30005,
+   "cmd": "(read stream 30005)",
+   "what": "feedback (200 ms)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "packet size 1440 bytes, magic ok, ~6 packets/s",
+   "raw": "",
+   "ms": 0,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 30006,
+   "cmd": "(read stream 30006)",
+   "what": "feedback (configurable)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "packet size 12 bytes, magic n/a, ~1 packets/s",
+   "raw": "",
+   "ms": 0,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 22000,
+   "cmd": "(tcp connect 22000)",
+   "what": "HTTP tool interface used by Phone2Act for the RS485 gripper",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "",
+   "ms": 0,
+   "note": ""
+  },
+  {
+   "tier": 1,
+   "port": 502,
+   "cmd": "(tcp connect 502)",
+   "what": "Modbus TCP",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "",
+   "ms": 0,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "ClearError()",
+   "what": "clear alarms (does not enable)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "0,{},ClearError();",
+   "ms": 5.6,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "Pause()",
+   "what": "pause - not in the CR list",
+   "verdict": "ERROR -10000: command does not exist on this firmware",
+   "code": -10000,
+   "returns": "",
+   "raw": "-10000,{},Pause();",
+   "ms": 1.1,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "Continue()",
+   "what": "continue - not in the CR list",
+   "verdict": "ERROR -10000: command does not exist on this firmware",
+   "code": -10000,
+   "returns": "",
+   "raw": "-10000,{},Continue();",
+   "ms": 1.0,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "User(0)",
+   "what": "select user frame 0",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "0,{},User(0);",
+   "ms": 213.3,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "Tool(0)",
+   "what": "select tool frame 0",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "0,{},Tool(0);",
+   "ms": 215.6,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "SpeedFactor(20)",
+   "what": "global speed 20 % (your configured value)",
+   "verdict": "WORKS",
+   "code": 0,
+   "returns": "",
+   "raw": "0,{},SpeedFactor(20);",
+   "ms": 8.3,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "SetToolPower(1)",
+   "what": "tool power - not in the CR list",
+   "verdict": "ERROR -10000: command does not exist on this firmware",
+   "code": -10000,
+   "returns": "",
+   "raw": "-10000,{},SetToolPower(1);",
+   "ms": 1.1,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "DragSensivity(1,50)",
+   "what": "drag sensitivity - not in the CR list",
+   "verdict": "ERROR -10000: command does not exist on this firmware",
+   "code": -10000,
+   "returns": "",
+   "raw": "-10000,{},DragSensivity(1,50);",
+   "ms": 1.0,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "DOInstant(16,0)",
+   "what": "instant DO - not in the CR list (sets DO16 to 0)",
+   "verdict": "ERROR -10000: command does not exist on this firmware",
+   "code": -10000,
+   "returns": "",
+   "raw": "-10000,{},DOInstant(16,0);",
+   "ms": 0.8,
+   "note": ""
+  },
+  {
+   "tier": 2,
+   "port": 29999,
+   "cmd": "ToolDOInstant(2,0)",
+   "what": "instant tool DO - not in the CR list",
+   "verdict": "ERROR -10000: command does not exist on this firmware",
+   "code": -10000,
+   "returns": "",
+   "raw": "-10000,{},ToolDOInstant(2,0);",
+   "ms": 0.9,
+   "note": ""
+  }
+ ],
+ "vectors": {
+  "q_target": [
+   -0.26293764019956684,
+   0.3796469811165687,
+   90.25467749869469,
+   0.535671876208617,
+   -90.00133250019337,
+   0.001380089485999381
+  ],
+  "qd_target": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "q_actual": [
+   -0.26293764019956684,
+   0.3796469811165687,
+   90.25467749869469,
+   0.535671876208617,
+   -90.00133250019337,
+   0.001380089485999381
+  ],
+  "qd_actual": [
+   -0.008593266553217821,
+   0.004038291402382425,
+   0.007648279171178837,
+   0.0034060336575649753,
+   0.006288585096302599,
+   0.014120422967589728
+  ],
+  "i_actual": [
+   -0.0,
+   -0.0,
+   0.0,
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "tool_actual": [
+   -473.58380821599116,
+   -138.13802424640753,
+   463.2221058530903,
+   178.90522422816358,
+   0.010715677228449674,
+   89.66746315473375
+  ],
+  "tcp_speed_actual": [
+   -2.1833585296528213e-05,
+   5.9515127234886e-05,
+   -0.00010294789341663435,
+   -0.00010636377490491393,
+   -0.00026285180612091024,
+   -0.0003986583522920185
+  ],
+  "tool_target": [
+   -473.58380821599116,
+   -138.13802424640753,
+   463.2221058530903,
+   178.90522422816358,
+   0.010715677228449674,
+   89.66746315473375
+  ],
+  "tcp_speed_target": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "motor_temp": [
+   62.0,
+   60.0,
+   58.0,
+   60.0,
+   61.0,
+   65.0
+  ]
+ },
+ "checks": [
+  [
+   "GetAngle() vs feedback q_actual",
+   true
+  ],
+  [
+   "GetPose() vs feedback tool_actual (x,y,z)",
+   true
+  ],
+  [
+   "q_target ~ q_actual at rest",
+   true
+  ],
+  [
+   "tool_target ~ tool_actual at rest (x,y,z)",
+   true
+  ],
+  [
+   "motor_temp looks like temperatures (0..120 C)",
+   true
+  ],
+  [
+   "qd_actual ~ 0 at rest",
+   true
+  ],
+  [
+   "RobotMode() 4 equals feedback mode 4",
+   true
+  ]
+ ]
+}

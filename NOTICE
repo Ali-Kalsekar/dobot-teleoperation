@@ -1,0 +1,9 @@
+This project is based on Botswain (https://github.com/1tsMS/botswain), Copyright its authors,
+licensed under the Apache License 2.0 (see LICENSE). Base: commit 89dece9c161d718ea55a171f0c78845f2c6fb3cf.
+
+Changes made in this project (2026-12-21):
+- Added webcam hand teleop: botswain/teleop/hand.py, hand_mapping.py, hand_tracker.py,
+  botswain/ui/widgets/hand_panel.py, tests/test_hand.py, assets/hand/hand_landmarker.task.
+- Teleop page: fourth input "Webcam hand". RobotWorker: new read-only property stream_latched.
+- pyproject.toml: optional extra "hand" (mediapipe).
+- README.md: project overview, folder map, webcam hand section. Mockups moved to docs/design/.

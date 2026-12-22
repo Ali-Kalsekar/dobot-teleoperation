@@ -1,0 +1,30 @@
+# Addverb Syncro 5 (6 axes, 5 kg, 650 mm reach), through Botswain's ROS 2 bridge. NOT run on the real arm yet.
+# Before the first Connect:
+#   1. In Addverb's ROS 2 container: ros2 launch addverb_cobot_control cobot_control.launch.py
+#   2. Same container, second terminal: python3 bridge.py   (copy botswain/drivers/addverb/bridge.py there)
+#   3. On this laptop, once: .venv\Scripts\python -m botswain.drivers.addverb.model <bridge ip>
+#      (fetches the URDF + meshes into assets/addverb_syncro/; until then this config shows "urdf: file not found")
+# connection.ip = the machine running the bridge. 192.168.0.12 is the cobot PC in Addverb's ip.csv; change it if
+# the bridge runs on another lab PC.
+# First lab run, e-stop in hand: Doctor, Enable, 1 deg joint steps, hold-jog at 10 %, then teleop at 10 %.
+name: Addverb Syncro 5
+vendor: Addverb
+model: Syncro 5
+protocol: addverb_syncro
+connection: {ip: 192.168.0.12, ports: {bridge: 47000}}
+urdf: ../../assets/addverb_syncro/syncro.urdf
+tool_port: addverb  # Addverb's gripper service, through the bridge
+limits:
+  speed_cap_pct: 100  # 100 % = 0.5 rad/s per joint (driver QD_MAX); Connect starts at 10 %
+  box_enabled: false  # teach the box in the Robot view on the real cell
+  box_mm: {x: [-400, 400], y: [-400, 400], z: [50, 600]}  # placeholder, not taught
+  joints_deg: [[-170, 170], [-170, 170], [-170, 170], [-170, 170], [-170, 170], [-170, 170]]  # URDF: +-3 rad
+  max_tcp_speed_mm_s: 100
+  max_step_deg: 2.0
+  teleport_mm: 80
+  stale_ms: 200
+  max_lead_mm: 100
+# period_s: teleop targets per second (30 ms = 33 Hz). gain: how hard the arm chases a teleop target, 1/s
+# (velocity = gain x error). (aheadtime is Dobot-only.) Tune gain in the lab: start at 3, raise while it stays smooth.
+stream: {period_s: 0.03, gain: 3.0}
+# home: [ ] read the joint angles of a safe home pose in the lab, then set confirmed: true

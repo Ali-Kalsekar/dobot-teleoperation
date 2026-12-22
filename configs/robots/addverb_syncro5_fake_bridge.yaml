@@ -1,0 +1,21 @@
+# The real Syncro driver pointed at the fake bridge on this laptop. Start the fake first:
+#   .venv\Scripts\python -m botswain.drivers.addverb.fake_bridge
+# The fake moves the CR5's kinematics (the Syncro's URDF can't ship with Botswain), so poses differ from a Syncro.
+name: Addverb Syncro 5 (fake bridge)
+vendor: Addverb
+model: Syncro 5
+protocol: addverb_syncro
+connection: {ip: 127.0.0.1, ports: {bridge: 47000}}
+urdf: ../../assets/dobot_cr5/cr5_robot.urdf
+tool_port: addverb
+limits:
+  speed_cap_pct: 100
+  box_enabled: false
+  box_mm: {x: [-632, -332], y: [-286, 14], z: [334, 634]}
+  joints_deg: [[-170, 170], [-170, 170], [-160, 160], [-170, 170], [-170, 170], [-170, 170]]
+  max_tcp_speed_mm_s: 100
+  max_step_deg: 2.0
+  teleport_mm: 80
+  stale_ms: 200
+stream: {period_s: 0.03, gain: 3.0}
+home: {joints_deg: [0, 0, 90, 0, -90, 0], confirmed: true}  # fake: nothing to hit

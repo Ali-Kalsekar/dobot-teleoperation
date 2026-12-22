@@ -1,0 +1,11 @@
+# Addverb's own gripper on the Syncro, through Addverb's gripper_controller (ROS 2 service, via the bridge).
+# Open / close only today (Addverb manual 14.6.12). [ ] Check direction in the lab: the manual says 0 = close and
+# 1 = open, Addverb's keyboard teleop example sends 0.0 to open. If Open closes it, swap the two positions here.
+name: Addverb gripper
+vendor: Addverb
+model: Syncro gripper
+driver: addverb_gripper
+port: addverb
+params: {open_position: 1.0, close_position: 0.0, grasp_force: 100.0}  # grasp_force as in Addverb's examples
+mass_kg: null  # [ ] the payload is set in Addverb's payload_config.yaml (the controller uses that one)
+tcp_offset_mm: null  # [ ] fingertip centre from the flange, [x, y, z] mm: the safety box then guards the fingertips
